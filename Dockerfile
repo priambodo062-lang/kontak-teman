@@ -15,7 +15,7 @@ RUN composer install --no-dev --prefer-dist --no-scripts --no-progress
 FROM php:8.3-cli-bookworm
 
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends libsqlite3-0 libonig-dev unzip \
+    && apt-get install -y --no-install-recommends libsqlite3-dev libonig-dev unzip \
     && docker-php-ext-install mbstring pdo_sqlite \
     && rm -rf /var/lib/apt/lists/*
 
